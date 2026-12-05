@@ -12,7 +12,7 @@ yarn install --frozen-lockfile
 yarn dev
 ```
 
-개발 서버의 `/resume/` 경로에서 확인.
+개발 서버의 `/2mukee-resume/` 경로에서 확인.
 
 ```sh
 yarn typecheck
@@ -22,11 +22,11 @@ yarn build
 yarn preview
 ```
 
-빌드 결과는 `dist/`에 생성. 미리보기 경로는 `/resume/`.
+빌드 결과는 `dist/`에 생성. 미리보기 경로는 `/2mukee-resume/`.
 
 ## 배포
 
-목표 주소는 [GitHub Pages](https://yongsihun.github.io/resume/). 이 주소를 사용하려면 배포 대상 저장소 이름은 `YongSiHun/resume`. 현재 작업 저장소의 원격 이름은 `YongSiHun/2mukee-resume`이므로 배포 전에 대상 저장소 확인 필요.
+배포 주소는 [GitHub Pages](https://yongsihun.github.io/2mukee-resume/).
 
 대상 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions** 선택. `main`에 푸시하면 린트, 포맷, 타입 검사 및 빌드를 거쳐 Pages에 배포. Actions 화면에서 수동 실행도 가능.
 
