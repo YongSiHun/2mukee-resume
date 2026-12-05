@@ -1,23 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Moon, Sun, Printer, ArrowUpRight } from "lucide-react";
+import { Menu, X, Moon, Sun, Printer } from "lucide-react";
 import {
   Overview,
-  Career,
   CaseStudies,
   SideProjects,
   TechStack,
   Certifications,
-  ProfileLinks,
 } from "./components/Sections";
-import { links } from "./data/profile";
+import { Projects } from "./components/Projects";
 const sections = [
   { id: "overview", title: "Overview", Content: Overview },
-  { id: "career", title: "Career", Content: Career },
   { id: "case-studies", title: "Case Studies", Content: CaseStudies },
+  { id: "projects", title: "Projects", Content: Projects },
   { id: "side-projects", title: "Side Projects", Content: SideProjects },
   { id: "tech-stack", title: "Tech Stack", Content: TechStack },
   { id: "certifications", title: "Certifications", Content: Certifications },
-  { id: "links", title: "Links", Content: ProfileLinks },
 ];
 function initialTheme() {
   try {
@@ -65,7 +62,7 @@ export default function App() {
             return;
           }
         }
-        setActive("links");
+        setActive(sections[sections.length - 1].id);
         return;
       }
       const visible = sections.filter(
@@ -175,17 +172,6 @@ export default function App() {
             ))}
           </nav>
           <div className="tools">
-            {links.map((link) => (
-              <a
-                key={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {link.name}
-                <ArrowUpRight size={14} />
-              </a>
-            ))}
             <button
               onClick={() => {
                 setOpen(false);

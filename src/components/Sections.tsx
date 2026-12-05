@@ -1,11 +1,10 @@
 import { ArrowUpRight, FileText } from "lucide-react";
-import { career } from "../data/career";
 import { profile, links } from "../data/profile";
 import { caseStudies } from "../data/case_studies";
 import { sideProjects } from "../data/side_projects";
 import { techStack } from "../data/tech_stack";
 import { certifications } from "../data/certifications";
-export function ProfileLinks() {
+function ProfileLinks() {
   return (
     <div className="profile-links">
       {links.map((link) => (
@@ -39,25 +38,6 @@ export function Overview() {
     </>
   );
 }
-export function Career() {
-  return (
-    <>
-      {career.map((item) => (
-        <article key={item.company + item.period}>
-          <h3>{item.company}</h3>
-          <p>
-            {item.role} · {item.period}
-          </p>
-          <ul className="summary">
-            {[...item.responsibilities, ...item.achievements].map((text) => (
-              <li key={text}>{text}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
-    </>
-  );
-}
 export function CaseStudies() {
   return (
     <>
@@ -87,13 +67,7 @@ export function SideProjects() {
   return (
     <div className="projects grid gap-3 md:grid-cols-2">
       {sideProjects.map((item) => (
-        <a
-          key={item.url}
-          className="project card"
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <article key={item.url} className="project card">
           <div className="project-top">
             <img
               src={import.meta.env.BASE_URL + "projects/" + item.logo}
@@ -102,12 +76,29 @@ export function SideProjects() {
               height="36"
             />
             <span className="category">{item.category}</span>
-            <ArrowUpRight className="out" size={17} />
+            <a
+              className="repo-link"
+              href={item.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.title + " GitHub"}
+            >
+              GitHub <ArrowUpRight size={14} />
+            </a>
           </div>
-          <h3>{item.title}</h3>
+          <h3>
+            <a
+              className="project-story"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.title}
+            </a>
+          </h3>
           <p>{item.summary}</p>
           <div className="keywords">{item.stack.join(" · ")}</div>
-        </a>
+        </article>
       ))}
     </div>
   );

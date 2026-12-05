@@ -35,13 +35,13 @@ yarn preview
 | 파일                         | 내용                                                |
 | ---------------------------- | --------------------------------------------------- |
 | `src/data/profile.ts`        | 이름, 영문명, 직무, 소개, 외부 링크                 |
-| `src/data/career.ts`         | 경력 목록. 회사, 직무, 기간, 담당 업무와 성과 배열  |
 | `src/data/case_studies.ts`   | 사례 제목, 요약, 키워드와 원문 주소                 |
+| `src/data/projects.ts`       | 프로젝트별 역할, 기여, 아키텍처 및 저장소 링크      |
 | `src/data/side_projects.ts`  | 프로젝트명, 분류, 설명, 기술 스택, 로고와 원문 주소 |
 | `src/data/tech_stack.ts`     | 분야별 기술 목록                                    |
 | `src/data/certifications.ts` | 자격증 목록                                         |
 
-프로젝트 로고는 `public/projects/`에 저장하고 데이터의 `logo`에 파일명 입력. 경력 목록이 비어 있으면 섹션 제목만 표시.
+프로젝트 로고는 `public/projects/`에 저장하고 데이터의 `logo`에 파일명 입력.
 
 소개·기술·자격증은 [GitHub 프로필 README](https://github.com/YongSiHun/YongSiHun) 기준. 사례와 프로젝트는 각 카드에 연결된 [기술 블로그](https://2mukee.tistory.com) 원문 기준. 용플래너의 기술 스택은 프로젝트 README 기준.
 

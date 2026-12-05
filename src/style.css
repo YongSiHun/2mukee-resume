@@ -106,7 +106,6 @@ header {
   justify-content: center;
 }
 .icon-btn:hover,
-.tools a:hover,
 .tools button:hover {
   background: var(--sub);
   color: var(--accent);
@@ -139,7 +138,6 @@ aside {
   margin: 0 12px 10px;
 }
 nav a,
-.tools a,
 .tools button {
   display: flex;
   align-items: center;
@@ -166,7 +164,6 @@ nav a[aria-current] {
   margin-top: 16px;
   padding-top: 12px;
 }
-.tools a,
 .tools button {
   width: 100%;
   justify-content: space-between;
@@ -303,6 +300,7 @@ article h3 {
   height: 36px;
 }
 .project {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 19px 20px;
@@ -317,8 +315,39 @@ article h3 {
   object-fit: contain;
   border-radius: 6px;
 }
-.project .out {
+.project-story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   margin-left: auto;
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 13px;
+  background: var(--bg);
+}
+.repo-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (pointer: coarse) {
+  .repo-link {
+    min-height: 44px;
+  }
+}
+@media print {
+  .repo-link {
+    display: none;
+  }
 }
 .project .keywords {
   margin-top: auto;
@@ -385,7 +414,6 @@ article h3 {
     max-height: calc(100dvh - 70px);
   }
   nav a,
-  .tools a,
   .tools button {
     min-height: 44px;
   }
@@ -530,7 +558,39 @@ article h3 {
   .profile-links {
     flex-wrap: wrap;
   }
-  #overview .profile-links {
-    display: none;
-  }
+}
+.project-history article + article {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.project-history h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.project-history h3 small,
+.history-role {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 450;
+}
+.project-history h3 small {
+  margin-left: 6px;
+}
+.history-role {
+  margin: 4px 0 8px;
+}
+.history-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 15px;
+  margin-top: 8px;
+}
+.history-links a {
+  color: var(--accent);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 5px 0;
 }
