@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, Moon, Sun, Printer } from "lucide-react";
 import {
   Overview,
+  Career,
   CaseStudies,
   SideProjects,
   TechStack,
@@ -10,6 +11,7 @@ import {
 import { Projects } from "./components/Projects";
 const sections = [
   { id: "overview", title: "Overview", Content: Overview },
+  { id: "career", title: "Career", Content: Career },
   { id: "case-studies", title: "Case Studies", Content: CaseStudies },
   { id: "projects", title: "Projects", Content: Projects },
   { id: "side-projects", title: "Side Projects", Content: SideProjects },

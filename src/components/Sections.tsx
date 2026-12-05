@@ -1,3 +1,4 @@
+import { career } from "../data/career";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { profile, links } from "../data/profile";
 import { caseStudies } from "../data/case_studies";
@@ -35,6 +36,25 @@ export function Overview() {
         ))}
       </ul>
       <ProfileLinks />
+    </>
+  );
+}
+export function Career() {
+  return (
+    <>
+      {career.map((item) => (
+        <article key={item.company + item.period}>
+          <h3>{item.company}</h3>
+          <p>
+            {item.role} · {item.period}
+          </p>
+          <ul className="summary">
+            {[...item.responsibilities, ...item.achievements].map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </>
   );
 }
